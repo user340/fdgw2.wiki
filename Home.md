@@ -1,5 +1,4 @@
 # 【注意！】まだβ版です
-作業環境のために、パスがおかしい箇所がありますが、気にしないで下さい。<br>
 動かしてみたい場合、下記のリンクからstandard.vdiをダウンロードし、VirtualBox上で動かして下さい。<br>
 現在、VirtualBox上でのみ動作確認がとれています。<br>
 https://drive.google.com/drive/u/1/folders/0BxGO1uVDdWrpUEpSbUh1d1lRaDA
@@ -7,10 +6,23 @@ https://drive.google.com/drive/u/1/folders/0BxGO1uVDdWrpUEpSbUh1d1lRaDA
 NetBSDを1枚のフロッピーディスク(1.44MB)で動かすプロジェクト"fdgw"のバージョン2です。<br>
 fdgw -- http://www.fml.org/software/fdgw/<br>
 ## イメージの作成について
+### 環境
+NetBSD-6.1.5 i386で作成確認済みです。<br>
+### 準備
 NetBSD-6.1.5のソースを使って作成します。<br>
 あらかじめ、build.shを用いて<br>
-`build.sh -U -u -O ../obj -T ../tools tools`<br>
-`build.sh -U -u -O ../obj -T ../tools release`<br>
-`build.sh -U -u -O ../obj -T ../tools sets`<br>
+`$ build.sh -U -u -O ../obj -T ../tools tools`<br>
+`$ build.sh -U -u -O ../obj -T ../tools release`<br>
+`$ build.sh -U -u -O ../obj -T ../tools sets`<br>
 を実行して下さい。-Oと-Tに渡すパスはお好みでどうぞ(標準だと/usrの下)。<br>
+### fdgw2のコンパイル
+fdgw2のディレクトリにて、<br>
+`$ make build`<br>
+を実行して下さい。ソフトウェアやカーネルをコンパイルします。<br>
+次に、ルート権限で<br>
+`# make image`<br>
+を実行すると、.imgファイルが出来上がります。<br>
 ## 課題
+1. クロスコンパイルできるようにする。
+2. NetBSD-7.0への対応。
+3. Makefileなどを綺麗にする。
