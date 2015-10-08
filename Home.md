@@ -10,4 +10,7 @@ fdgw -- http://www.fml.org/software/fdgw/<br>
 NetBSD-6.1.5のソースを使って作成します。<br>
 あらかじめ、build.shを用いて<br>
 `build.sh -U -u -O ../obj -T ../tools tools`<br>
+`build.sh -U -u -O ../obj -T ../tools release`<br>
+`build.sh -U -u -O ../obj -T ../tools sets`<br>
+を実行して下さい。-Oと-Tに渡すパスはお好みでどうぞ(標準だと/usrの下)。<br>
 ## 課題
