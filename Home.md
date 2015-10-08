@@ -5,17 +5,19 @@ https://drive.google.com/drive/u/1/folders/0BxGO1uVDdWrpUEpSbUh1d1lRaDA
 # fdgw2 -- One floppy NetBSD system
 NetBSDを1枚のフロッピーディスク(1.44MB)で動かすプロジェクト"fdgw"のバージョン2です。<br>
 fdgw -- http://www.fml.org/software/fdgw/<br>
+## 開発環境
+NetBSD-6.1.5 i386
 ## イメージの作成について
 ### 環境
 NetBSD-6.1.5 i386で確認済みです。<br>
 なるべくbuild.shで作ったものを使うようにしていますが、まだクロスコンパイルできていません。<br>
 ### 準備
-NetBSD-6.1.5のソースを使って作成します。<br>
-あらかじめ、build.shを用いて<br>
+fdgw2はNetBSD-6.1.5のソースを使ってイメージを作成します。<br>
+/usr以下にobjディレクトリとtoolsディレクトリを作り、NetBSD-6.1.5のソースディレクトリにて<br>
 `$ build.sh -U -u -O ../obj -T ../tools tools`<br>
 `$ build.sh -U -u -O ../obj -T ../tools release`<br>
 `$ build.sh -U -u -O ../obj -T ../tools sets`<br>
-を実行して下さい。-Oと-Tに渡すパスはお好みでどうぞ(標準だと/usrの下)。<br>
+を実行して下さい。-Oと-Tに渡すパスはお好みでどうぞ。<br>
 ### fdgw2のコンパイル
 fdgw2のディレクトリにて、<br>
 `$ make build`<br>
