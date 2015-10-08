@@ -17,7 +17,7 @@ fdgw2はNetBSD-6.1.5のソースを使ってイメージを作成します。<br
 `$ build.sh -U -u -O ../obj -T ../tools tools`<br>
 `$ build.sh -U -u -O ../obj -T ../tools release`<br>
 `$ build.sh -U -u -O ../obj -T ../tools sets`<br>
-を実行して下さい。-Oと-Tに渡すパスはお好みでどうぞ。<br>
+……と実行して下さい。<br>
 ### fdgw2のコンパイル
 fdgw2のディレクトリにて、<br>
 `$ make build`<br>
