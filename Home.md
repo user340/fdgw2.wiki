@@ -1,4 +1,4 @@
-# 【注意！】まだβ版です
+# 【注意！】まだβββ版です
 　動かしてみたい場合、下記のリンクからstandard.vdiをダウンロードし、VirtualBox上で動かして下さい。USBブートできない不具合に直面しているため、仮想環境上でのみ動かすことができます。VirtualBox以外の仮想環境では試していないため動作未確認です。<br>
 https://drive.google.com/drive/u/1/folders/0BxGO1uVDdWrpUEpSbUh1d1lRaDA
 # fdgw2 -- One floppy NetBSD system Version 2
@@ -28,5 +28,5 @@ NetBSD-6.1.5 i386
 ## 課題
 1. クロスコンパイルできるようにする。
 2. NetBSD-7.0への対応。
-3. Makefileなどを綺麗にする。
-4. そもそも1.44MB以内に収まっていない。
+3. Makefileなどのファイルを綺麗にする。
+4. そもそも1.44MB以内に収まっていないのでなんとかする。
