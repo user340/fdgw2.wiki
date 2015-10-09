@@ -1,28 +1,30 @@
 # 【注意！】まだβ版です
-　動かしてみたい場合、下記のリンクからstandard.vdiをダウンロードし、VirtualBox上で動かして下さい。VirtualBox上でのみ動作確認がとれています(== VirtualBox上でしか確認していないです)。<br>
+　動かしてみたい場合、下記のリンクからstandard.vdiをダウンロードし、VirtualBox上で動かして下さい。USBブートできない不具合に直面しているため、仮想環境上でのみ動かすことができます。VirtualBox以外の仮想環境では試していないため動作未確認です。<br>
 https://drive.google.com/drive/u/1/folders/0BxGO1uVDdWrpUEpSbUh1d1lRaDA
 # fdgw2 -- One floppy NetBSD system Version 2
 　NetBSDを1枚のフロッピーディスク(1.44MB)で動かすプロジェクト"fdgw"のバージョン2です。本家の場合は、起動するとルータやファイアウォールとして働くようになっていますが、fdgw2はfdgwの機能すべてを備えている訳ではありません。現在(2015/10/09)はソースをNetBSD-6.1.5に変えてもmakeできるようになっただけです。<br>
 　元のfdgwについては以下のリンクが参考になります。<br>
-fdgw -- http://www.fml.org/software/fdgw/<br>
+fdgw -- http://www.fml.org/software/fdgw/
 ## 開発環境
 NetBSD-6.1.5 i386
 ## イメージの作成について
 ### 環境
-　NetBSD-6.1.5 i386で確認済みです。なるべくbuild.shで作ったものを使うようにしていますが、まだクロスコンパイルできるようにはなっていません。<br>
+　NetBSD-6.1.5 i386で確認済みです。なるべくbuild.shで作ったものを使うようにしていますが、完全にクロスコンパイルできるようにはなっていません。
 ### 準備
-　fdgw2はNetBSD-6.1.5のソースを使ってイメージを作成します。/usr以下にobjディレクトリとtoolsディレクトリを作り、NetBSD-6.1.5のソースディレクトリにて<br>
+　fdgw2はNetBSD-6.1.5のソースを使ってイメージを作成します。始めに、NetBSDのソースから配布物を作るときのように、/usr以下にobjディレクトリとtoolsディレクトリを作ります。そしてNetBSD-6.1.5のソースディレクトリ/usr/srcにて<br>
 `$ build.sh -U -u -O ../obj -T ../tools tools`<br>
 `$ build.sh -U -u -O ../obj -T ../tools release`<br>
 `$ build.sh -U -u -O ../obj -T ../tools sets`<br>
-……と実行して下さい。<br>
+……と実行して下さい。なお、/usr直下に自由にファイルやディレクトリを置けない環境の場合は、任意のディレクトリの下にNetBSD-6.1.5のソース一式(src)と、build.shの-Oと-Tオプションに渡すディレクトリ(obj, tools)を置いてください。fdgw2は標準で/usr/srcと/usr/obj, /usr/toolsを見るようにしているため、makeする際にBSDSRCDIRといった変数に任意のディレクトリのパスを明示して下さい。<br>
+例.)<br>
+`$ make BSDSRCDIR=/usr/local/src OBJ_DIR=/usr/local/obj TOOLS_DIR=/usr/local/tools build`
 ### fdgw2のコンパイル
 　fdgw2のディレクトリにて、<br>
 `$ make build`<br>
 を実行して下さい。ソフトウェアやカーネルをコンパイルします。次にルート権限で<br>
 `# make image`<br>
 を実行すると、.imgファイルが出来上がります。USBへイメージを焼き、USBからブートするとfdgw2が立ち上がります。<br>
-`# dd if=standard.img of=hoge bs=1440k`<br>
+`# dd if=standard.img of=hoge bs=1440k`
 ## 課題
 1. クロスコンパイルできるようにする。
 2. NetBSD-7.0への対応。
