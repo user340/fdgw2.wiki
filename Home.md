@@ -16,7 +16,7 @@ NetBSD-6.1.5 i386
 `$ build.sh -U -u -O ../obj -T ../tools release`<br>
 `$ build.sh -U -u -O ../obj -T ../tools sets`<br>
 ……と実行して下さい。なお、/usr直下に自由にファイルやディレクトリを置けない環境の場合は、任意のディレクトリの下にNetBSD-6.1.5のソース一式(src)と、build.shの-Oと-Tオプションに渡すディレクトリ(obj, tools)を置いてください。fdgw2は標準で/usr/srcと/usr/obj, /usr/toolsを見るようにしているため、makeする際にBSDSRCDIRといったマクロに任意のディレクトリのパスを定義し直して下さい。<br>
-例.)<br>
+srcとobjとtoolsを/usr/local/直下に置いたときの例 )<br>
 `$ make BSDSRCDIR=/usr/local/src OBJ_DIR=/usr/local/obj \`
 `TOOLS_DIR=/usr/local/tools build`
 ### fdgw2のコンパイル
