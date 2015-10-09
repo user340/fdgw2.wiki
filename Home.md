@@ -2,7 +2,8 @@
 　動かしてみたい場合、下記のリンクからstandard.vdiをダウンロードし、VirtualBox上で動かして下さい。VirtualBox上でのみ動作確認がとれています(== VirtualBox上でしか確認していないです)。<br>
 https://drive.google.com/drive/u/1/folders/0BxGO1uVDdWrpUEpSbUh1d1lRaDA
 # fdgw2 -- One floppy NetBSD system Version 2
-　NetBSDを1枚のフロッピーディスク(1.44MB)で動かすプロジェクト"fdgw"のバージョン2です。本家の場合は、起動するとルータやファイアウォールとして働くようになっていますが、fdgw2はまだ本家の機能すべてに対応していません。<br>
+　NetBSDを1枚のフロッピーディスク(1.44MB)で動かすプロジェクト"fdgw"のバージョン2です。本家の場合は、起動するとルータやファイアウォールとして働くようになっていますが、fdgw2はfdgwの機能すべてを備えている訳ではありません。現在(2015/10/09)はソースをNetBSD-6.1.5に変えてもmakeできるようになっただけです。<br>
+　元のfdgwについては以下のリンクが参考になります。<br>
 fdgw -- http://www.fml.org/software/fdgw/<br>
 ## 開発環境
 NetBSD-6.1.5 i386
