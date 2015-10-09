@@ -8,8 +8,7 @@ fdgw -- http://www.fml.org/software/fdgw/<br>
 NetBSD-6.1.5 i386
 ## イメージの作成について
 ### 環境
-NetBSD-6.1.5 i386で確認済みです。<br>
-　なるべくbuild.shで作ったものを使うようにしていますが、まだクロスコンパイルできるようにはなっていません。<br>
+　NetBSD-6.1.5 i386で確認済みです。なるべくbuild.shで作ったものを使うようにしていますが、まだクロスコンパイルできるようにはなっていません。<br>
 ### 準備
 　fdgw2はNetBSD-6.1.5のソースを使ってイメージを作成します。/usr以下にobjディレクトリとtoolsディレクトリを作り、NetBSD-6.1.5のソースディレクトリにて<br>
 `$ build.sh -U -u -O ../obj -T ../tools tools`<br>
