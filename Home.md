@@ -2,7 +2,7 @@
 動かしてみたい場合、下記のリンクからstandard.vdiをダウンロードし、VirtualBox上で動かして下さい。<br>
 現在、VirtualBox上でのみ動作確認がとれています。<br>
 https://drive.google.com/drive/u/1/folders/0BxGO1uVDdWrpUEpSbUh1d1lRaDA
-# fdgw2 -- One floppy NetBSD system
+# fdgw2 -- One floppy NetBSD system Version 2
 NetBSDを1枚のフロッピーディスク(1.44MB)で動かすプロジェクト"fdgw"のバージョン2です。<br>
 fdgw -- http://www.fml.org/software/fdgw/<br>
 ## 開発環境
@@ -10,7 +10,7 @@ NetBSD-6.1.5 i386
 ## イメージの作成について
 ### 環境
 NetBSD-6.1.5 i386で確認済みです。<br>
-なるべくbuild.shで作ったものを使うようにしていますが、まだクロスコンパイルできていません。<br>
+なるべくbuild.shで作ったものを使うようにしていますが、まだクロスコンパイルできるようにはなっていません。<br>
 ### 準備
 fdgw2はNetBSD-6.1.5のソースを使ってイメージを作成します。<br>
 /usr以下にobjディレクトリとtoolsディレクトリを作り、NetBSD-6.1.5のソースディレクトリにて<br>
