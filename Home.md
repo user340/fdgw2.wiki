@@ -28,6 +28,10 @@ srcとobjとtoolsを/usr/local/直下に置いたときの例 )<br>
 を実行すると、gzipされた.imgファイルがfdgw2/image.i386/に出来上がります。gunzipしたイメージをUSBへ焼き、USBからブートするとfdgw2が立ち上がります。<br>
 `# gunzip standard.img.gz`
 `# dd if=standard.img of=hoge bs=1440k`
+### コンパイルしたイメージを仮想環境で動かしたい
+　VirtualBoxを使う場合、<br>
+`VBoxManage convertfromraw standard.img standard.vdi --format VDI`<br>
+と実行し、vdiファイルを作成して下さい。
 ## 課題
 1. クロスコンパイルできるようにする。
 2. NetBSD-7.0への対応。
