@@ -30,7 +30,7 @@ srcとobjとtoolsを/usr/local/直下に置いたときの例 )<br>
 `# dd if=standard.img of=hoge bs=1440k`
 ### コンパイルしたイメージを仮想環境で動かしたい
 　VirtualBoxを使う場合、<br>
-`VBoxManage convertfromraw standard.img standard.vdi --format VDI`<br>
+`$ VBoxManage convertfromraw standard.img standard.vdi --format VDI`<br>
 と実行し、vdiファイルを作成して下さい。
 ## 課題
 1. クロスコンパイルできるようにする。
