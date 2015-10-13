@@ -24,7 +24,8 @@ srcとobjとtoolsを/usr/local/直下に置いたときの例 )<br>
 `$ make build`<br>
 を実行して下さい。ソフトウェアやカーネルをコンパイルします。次にルート権限で<br>
 `# make image`<br>
-を実行すると、.imgファイルが出来上がります。USBへイメージを焼き、USBからブートするとfdgw2が立ち上がります。<br>
+を実行すると、gzipされた.imgファイルがfdgw2/image.i386/に出来上がります。gunzipしたイメージをUSBへ焼き、USBからブートするとfdgw2が立ち上がります。<br>
+`# gunzip standard.img.gz`
 `# dd if=standard.img of=hoge bs=1440k`
 ## 課題
 1. クロスコンパイルできるようにする。
