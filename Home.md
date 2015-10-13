@@ -32,6 +32,3 @@ srcとobjとtoolsを/usr/local/直下に置いたときの例 )<br>
 2. NetBSD-7.0への対応。
 3. Makefileなどのファイルを綺麗にする。
 4. そもそも1.44MB以内に収まっていないのでなんとかする。
-## Q&A
-### Q. Makefile.bootfloppyのbootfloppyとはなんですか？
-A. IT重要文化財の名残です。
