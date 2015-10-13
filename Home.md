@@ -1,5 +1,5 @@
 # 【注意！】まだβββ版です
-　動かしてみたい場合、下記のリンクからstandard.vdiをダウンロードし、VirtualBox上で動かして下さい。USBブートできない不具合に直面しているため、仮想環境上でのみ動かすことができます。VirtualBox以外の仮想環境では試していないため動作未確認です。11月までにはなんとかします。<br>
+　動かしてみたい場合、下記のリンクからstandard.vdiをダウンロードし、VirtualBox上で動かして下さい。USBブートできない不具合に直面しているため、仮想環境上でのみ動かすことができます。VirtualBox以外の仮想環境では試していないため動作未確認です。11月までにはなんとかします。ちなみに下の画像は現在の惨状です。ああああもう。<br>
 ![現在の惨状](https://github.com/user340/fdgw2/wiki/image/KIMG0258.jpg)
 https://drive.google.com/drive/u/1/folders/0BxGO1uVDdWrpUEpSbUh1d1lRaDA
 # fdgw2 -- One floppy NetBSD system Version 2
