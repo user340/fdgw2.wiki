@@ -20,10 +20,10 @@ srcとobjとtoolsを/usr/local/直下に置いたときの例 )<br>
 ### fdgw2イメージの作成
 　ソースは"Download ZIP"からダウンロードするか、git cloneしてください。ダウンロード後、fdgw2ディレクトリへ移動し、makeコマンドを下記のように実行します。make imageだけルート権限が必要なことに注意して下さい。<br>
 `$ git clone https://github.com/user340/fdgw2.git`<br>
-`$ cd fdgw2`
-`$ make build`
-`# make image`
+`$ cd fdgw2`<br>
+`$ make build`<br>
+`# make image`<br>
 　問題がなければimage.i386ディレクトリにstandard.img.gzというgzipファイルが出来上がります。gunzipし、.imgファイルをUSBへ書き込みます。書き込む先はdmesgやdiskutil listを使って確認して下さい(現在の仕様ではUSBメモリに1.6GB以上の空きが必要です。これはUSBからブートするようにした際、build.sh live-imageの挙動をそのまま流用したためです。そのうちなんとかします)。<br>
-`$ cd image.i386`
-`# gunzip standard.img.gz`
-`# dd if=standard.img of=/dev/sd0a bs=1440k`
+`$ cd image.i386`<br>
+`# gunzip standard.img.gz`<br>
+`# dd if=standard.img of=/dev/sd0a bs=1440k`<br>
