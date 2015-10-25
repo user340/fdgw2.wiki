@@ -60,7 +60,7 @@ if [ -x model/standard/pre_configure ]; then  model/standard/pre_configure ; fi<
 ・make buildの出力より<br>
 build stage 1. make ramdiskbin for standard model<br>
 <br>
-/vol/usr/tools/bin/nbmake -f Makefile.ramdisk MOUNT_POINT=/vol/fdgw/obj.i386.standard/mnt  TOP=`pwd`/NetBSD/distrib/i386/liveimage  _SYS_DIR=/vol/usr/src/sys  _CONF_DIR=conf/ BSDSRCDIR=`pwd`/NetBSD  CURDIR=/vol/fdgw/obj.i386.standard _ETC_DIR=conf/etc  MODEL=standard ARCH=i386  INO_BYTES=40960  RAMDISK_S=ramdisk-small.fs  BIOSBOOT=bootxx_ffsv1  TOOL_DIR=/vol/usr/tools  OBJ_DIR=/vol/usr/obj build<br>
+/vol/usr/tools/bin/nbmake -f Makefile.ramdisk MOUNT_POINT=/vol/fdgw/obj.i386.standard/mnt  TOP=\`pwd\`/NetBSD/distrib/i386/liveimage  _SYS_DIR=/vol/usr/src/sys  _CONF_DIR=conf/ BSDSRCDIR=\`pwd\`/NetBSD  CURDIR=/vol/fdgw/obj.i386.standard _ETC_DIR=conf/etc  MODEL=standard ARCH=i386  INO_BYTES=40960  RAMDISK_S=ramdisk-small.fs  BIOSBOOT=bootxx_ffsv1  TOOL_DIR=/vol/usr/tools  OBJ_DIR=/vol/usr/obj build<br>
 /vol/usr/tools/bin/nbcrunchgen -D /vol/fdgw/obj.i386.standard/NetBSD/distrib/i386/liveimage/../../.. -L /vol/usr/src/lib ramdiskbin.conf<br>
 [reading ramdiskbin.conf]<br>
 [filling in parms for cat]<br>
