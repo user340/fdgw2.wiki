@@ -28,15 +28,15 @@ srcとobjとtoolsを/usr/local/直下に置いたときの例 )<br>
 `# gunzip standard.img.gz`<br>
 `# dd if=standard.img of=/dev/sd0a bs=1440k`<br>
 ## fdgw2のしくみ
-### 下準備 -- 必要なディレクトリにリンクを張る
-　src/Makefileにて、_DIR1と_DIR2に必要なディレクトリを書きます。作業ディレクトリ(obj.${ARCH}.${MODEL})にて、_DIR1と_DIR2に書かれたすべてのディレクトリに対してリンクが張られます。<br><br><br>
+### 下準備. 必要なディレクトリにリンクを張る
+　src/Makefileにて、\_DIR1と\_DIR2に必要なディレクトリを書きます。作業ディレクトリ(obj.${ARCH}.${MODEL})にて、\_DIR1と\_DIR2に書かれたすべてのディレクトリに対してリンクが張られます。<br><br><br>
 ・make buildの出力より<br>
 bin/sh ./src/utils/prepare_workdir.sh i386.standard<br>
 (cd obj.i386.standard;make MODEL=standard  KERNEL_CONF=FDGW  BIOSBOOT=bootxx_ffsv1  OPSYS=NetBSD  SH=/bin/sh     GNU_DIR=gnu  PDS_DIR=pds  PKG_DIR=pkg  STATUS_DIR=pkg  UTILS_DIR=utils  TOOL_DIR=/vol/usr/tools build )<br>
 <br>
 0. prepations ...<br>
 <br>
-for DIR in etc bin/cat bin/chmod ...(略)... sys/dist/pf sys/compat/linux; do  test -d `pwd`/NetBSD/$DIR || mkdir -p `pwd`/NetBSD/$DIR;  lndir /vol/usr/src/$DIR `pwd`/NetBSD/$DIR;  done<br><br>
+for DIR in etc bin/cat bin/chmod ...(略)... sys/dist/pf sys/compat/linux; do  test -d `pwd`/NetBSD/$DIR || mkdir -p \`pwd\`/NetBSD/$DIR;  lndir /vol/usr/src/$DIR `pwd`/NetBSD/$DIR;  done<br><br>
 　_DIR1に書かれたディレクトリへ移り、make cleandirを実行します。<br><br><br>
 ・make buildの出力より<br>
 for DIR in etc bin/cat bin/chmod ...(略)... usr.sbin/pf ; do (cd `pwd`/NetBSD/$DIR; echo cleaning in $DIR; make cleandir) done<br><br><br>
