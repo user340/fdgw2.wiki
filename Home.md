@@ -31,17 +31,17 @@ srcとobjとtoolsを/usr/local/直下に置いたときの例 )<br>
 ### 下準備 -- 必要なディレクトリにリンクを張る
 　src/Makefileにて、_DIR1と_DIR2に必要なディレクトリを書きます。作業ディレクトリ(obj.${ARCH}.${MODEL})にて、_DIR1と_DIR2に書かれたすべてのディレクトリに対してリンクが張られます。<br><br><br>
 ・make buildの出力より<br>
-bin/sh ./src/utils/prepare_workdir.sh i386.standard`<br>
-(cd obj.i386.standard;make MODEL=standard  KERNEL_CONF=FDGW  BIOSBOOT=bootxx_ffsv1  OPSYS=NetBSD  SH=/bin/sh     GNU_DIR=gnu  PDS_DIR=pds  PKG_DIR=pkg  STATUS_DIR=pkg  UTILS_DIR=utils  TOOL_DIR=/vol/usr/tools build )`<br>
+bin/sh ./src/utils/prepare_workdir.sh i386.standard<br>
+(cd obj.i386.standard;make MODEL=standard  KERNEL_CONF=FDGW  BIOSBOOT=bootxx_ffsv1  OPSYS=NetBSD  SH=/bin/sh     GNU_DIR=gnu  PDS_DIR=pds  PKG_DIR=pkg  STATUS_DIR=pkg  UTILS_DIR=utils  TOOL_DIR=/vol/usr/tools build )<br>
 <br>
 0. prepations ...<br>
 <br>
 for DIR in etc bin/cat bin/chmod ...(略)... sys/dist/pf sys/compat/linux; do  test -d `pwd`/NetBSD/$DIR || mkdir -p `pwd`/NetBSD/$DIR;  lndir /vol/usr/src/$DIR `pwd`/NetBSD/$DIR;  done<br><br>
 　_DIR1に書かれたディレクトリへ移り、make cleandirを実行します。<br><br><br>
-make buildの出力より<br>
+・make buildの出力より<br>
 for DIR in etc bin/cat bin/chmod ...(略)... usr.sbin/pf ; do (cd `pwd`/NetBSD/$DIR; echo cleaning in $DIR; make cleandir) done<br><br><br>
 　confとmodelにリンクを張り、model/standard/ramdiskbin.confをsedとシェルスクリプトで編集します。<br><br><br>
-make buildの出力より<br>
+・make buildの出力より<br>
 rm -f dot.profile mtree.conf conf model<br>
 ln ../conf/dot.profile .<br>
 ln ../conf/mtree.conf  .<br>
@@ -80,7 +80,7 @@ gcc -static  -o ramdiskbin  ramdiskbin.o cat.cro chmod.cro ...(略)... pfctl.cro
 これでobj.${ARCH}.${MODEL}(ここではobj.i386.standard)にramdiskbinという実行可能ファイルができました。<br>
 ### build stage 2. カーネルのコンパイル
 　カーネルの設定ファイルであるconf/kernel.i386/FDGWを見て、NetBSDカーネルのコンパイルを行います。特筆すべきことはありません。<br><br><br>
-make buildの出力より<br>
+・make buildの出力より<br>
 build stage 2. make netbsd kernel for standard model<br>
 <br>
 /vol/usr/tools/bin/nbmake -f Makefile.kernel MOUNT_POINT=/vol/fdgw/obj.i386.standard/mnt  TOP=`pwd`/NetBSD/distrib/i386/liveimage  _SYS_DIR=/vol/usr/src/sys  _CONF_DIR=conf/  BSDSRCDIR=`pwd`/NetBSD  CURDIR=/vol/fdgw/obj.i386.standard _ETC_DIR=conf/etc  MODEL=standard ARCH=i386  INO_BYTES=40960  RAMDISK_S=ramdisk-small.fs  BIOSBOOT=bootxx_ffsv1  TOOL_DIR=/vol/usr/tools  OBJ_DIR=/vol/usr/obj build<br>
