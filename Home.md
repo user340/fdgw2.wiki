@@ -36,10 +36,10 @@ bin/sh ./src/utils/prepare_workdir.sh i386.standard<br>
 <br>
 0. prepations ...<br>
 <br>
-for DIR in etc bin/cat bin/chmod ...(略)... sys/dist/pf sys/compat/linux; do  test -d `pwd`/NetBSD/$DIR || mkdir -p \`pwd\`/NetBSD/$DIR;  lndir /vol/usr/src/$DIR `pwd`/NetBSD/$DIR;  done<br><br>
-　_DIR1に書かれたディレクトリへ移り、make cleandirを実行します。<br><br><br>
+for DIR in etc bin/cat bin/chmod ...(略)... sys/dist/pf sys/compat/linux; do  test -d \`pwd\`/NetBSD/$DIR || mkdir -p \`pwd\`/NetBSD/$DIR;  lndir /vol/usr/src/$DIR \`pwd\`/NetBSD/$DIR;  done<br><br>
+　\_DIR1に書かれたディレクトリへ移り、make cleandirを実行します。<br><br><br>
 ・make buildの出力より<br>
-for DIR in etc bin/cat bin/chmod ...(略)... usr.sbin/pf ; do (cd `pwd`/NetBSD/$DIR; echo cleaning in $DIR; make cleandir) done<br><br><br>
+for DIR in etc bin/cat bin/chmod ...(略)... usr.sbin/pf ; do (cd \`pwd\`/NetBSD/$DIR; echo cleaning in $DIR; make cleandir) done<br><br><br>
 　confとmodelにリンクを張り、model/standard/ramdiskbin.confをsedとシェルスクリプトで編集します。<br><br><br>
 ・make buildの出力より<br>
 rm -f dot.profile mtree.conf conf model<br>
