@@ -27,7 +27,7 @@ srcとobjとtoolsを/usr/local/直下に置いたときの例 )<br>
 `$ cd image.i386`<br>
 `# gunzip standard.img.gz`<br>
 `# dd if=standard.img of=/dev/sd0a bs=1440k`<br>
-## fdgw2のしくみ
+## make buildの詳細 
 ### 下準備. 必要なディレクトリにリンクを張る
 　src/Makefileにて、\_DIR1と\_DIR2に必要なディレクトリを書きます。作業ディレクトリ(obj.${ARCH}.${MODEL})にて、\_DIR1と\_DIR2に書かれたすべてのディレクトリに対してリンクが張られます。<br><br><br>
 ・make buildの出力より<br>
@@ -97,3 +97,71 @@ NetBSD 6.1.5 (FDGW) #0: Sat Oct 24 19:03:38 JST 2015<br>
 build stage for standard model done.<br>
 <br>
 これでmake buildが終了しました。
+## make imageの詳細 
+### image 1. ルートファイルシステムの作成
+　/dev/vnd0aにファイルシステムを作り、マウントします。これにより、ルートファイルシステムの作成を行います。<br><br><br>
+・make imageの出力より
+dd if=/dev/zero of=ramdisk-small.fs.tmp count=8192<br>
+8192+0 records in<br>
+8192+0 records out<br>
+4194304 bytes transferred in 0.040 secs (104857600 bytes/sec)<br>
+vnconfig -v -c /dev/vnd0d ramdisk-small.fs.tmp  512/512/1/16<br>
+/dev/vnd0d: 4194304 bytes on ramdisk-small.fs.tmp using geometry 512/512/1/16<br>
+disklabel /dev/vnd0d >tmplabel<br>
+disklabel: boot block size 0<br>
+disklabel: super block size 0<br>
+*** Error code 102 (ignored)<br>
+/vol/usr/tools/bin/nbdisklabel-i386 -r -R /dev/vnd0d tmplabel<br>
+newfs -B le -m 0 -o space -i 1800 /dev/rvnd0a<br>
+/dev/rvnd0a: 4.0MB (8192 sectors) block size 4096, fragment size 512<br>
+using 4 cylinder groups of 1.00MB, 256 blks, 544 inodes.<br>
+super-block backups (for fsck_ffs -b #) at:<br>
+32, 2080, 4128, 6176,<br>
+test -d /vol/fdgw/obj.i386.standard/mnt || mkdir -p /vol/fdgw/obj.i386.standard/mnt<br>
+mount /dev/vnd0a /vol/fdgw/obj.i386.standard/mnt<br><br><br>
+mtreeコマンドを実行し、ディレクトリツリーを作ります。<br><br><br>
+/vol/usr/tools/bin/nbmtree -def /vol/fdgw/obj.i386.standard/mtree.conf -p /vol/fdgw/obj.i386.standard/mnt/ -U<br>
+missing: ./bin (created)<br>
+...(略)...<br>
+missing: ./var/run (created)<br>
+missing: ./var/log (created)<br><br><br>
+runlist.shを実行し、listファイルに書かれてあるようにramdiskbinにリンクを張ります。こうすることにより、ramdiskbinを直接実行せずに済むようになります。<br><br><br>
+TOPDIR=/vol/fdgw/obj.i386.standard/NetBSD/distrib/i386/liveimage CURDIR=/vol/fdgw/obj.i386.standard OBJDIR=/vol/fdgw/obj.i386.standard  TARGDIR=/vol/fdgw/obj.i386.standard/mnt sh /vol/fdgw/obj.i386.standard/runlist.sh /vol/fdgw/obj.i386.standard/list<br>
+COPY    ${OBJDIR}/ramdiskbin            ramdiskbin<br>
+LINK    ramdiskbin                      bin/cat<br>
+LINK    ramdiskbin                      bin/chio<br>
+...(略)...<br>
+SPECIAL cp       ${BSDSRCDIR}/etc/rc.d/pf ${MOUNT_POINT}/etc/rc.d<br>
+SPECIAL cp -pr   ${MOUNT_POINT}/etc ${CURDIR}/work<br><br><br>
+マウントを解除し、ルートファイルシステムが完成しました。<br><br><br>
+umount /vol/fdgw/obj.i386.standard/mnt<br>
+vnconfig -u /dev/vnd0d<br>
+mv -f ramdisk-small.fs.tmp ramdisk-small.fs<br>
+### image 2. NetBSDカーネルにルートファイルシステムを埋め込む
+　mdsetimageコマンドでカーネルにimage 1で作ったルートファイルシステムを埋め込み、圧縮します。<br><br><br>
+cp /vol/fdgw/obj.i386.standard/compile/FDGW/netbsd netbsd.tmp<br>
+/vol/usr/tools/bin/i486--netbsdelf-mdsetimage -v netbsd.tmp ramdisk-small.fs<br>
+got symbols from netbsd.tmp<br>
+mapped netbsd.tmp<br>
+copying image ramdisk-small.fs into netbsd.tmp<br>
+done copying image<br>
+exiting<br>
+nm netbsd.tmp > netbsd.symbols<br>
+strip netbsd.tmp<br>
+gzip -9 netbsd.tmp<br>
+mv netbsd.tmp.gz netbsd.gz<br>
+rm -f netbsd<br>
+ln netbsd.gz netbsd<br>
+### image 3. Live-Imageを作る
+　image 2で作ったカーネルを動かすためのイメージを作ります。イメージのツリー構造をobj.${ARCH}.${MODEL}/work以下に作ります。このツリー構造にはカーネルだけでなく設定ファイルやbootも含まれます。<br><br><br>
+cp -f /vol/usr/obj/destdir.i386/usr/mdec/boot /vol/fdgw/obj.i386.standard/work<br>
+cp -f netbsd.gz /vol/fdgw/obj.i386.standard/work<br>
+cp -pr conf/etc/[a-z]* /vol/fdgw/obj.i386.standard/work/etc<br>
+cp -pr conf/etc/defaults/rc.conf /vol/fdgw/obj.i386.standard/work/etc<br>
+merge up rc.conf<br>
+merging cocnfig(s) from /vol/fdgw/obj.i386.standard/work/etc/<br>
+/vol/usr/tools/bin/nbsed "s/@@BOOTDISK@@/sd0/" < /vol/usr/src/distrib/common/bootimage/fstab.in > work.fstab<br>
+cp work.fstab /vol/fdgw/obj.i386.standard/work/etc/fstab<br><br><br>
+　イメージを作る核心の部分です。obj.${ARCH}.${MODEL}/workを見てファイルシステムを作ります。<br><br><br>
+/vol/usr/tools/bin/nbmakefs -M 1475346432 -m 1475346432 -B 1234 -t ffs -N work/etc -o bsize=16384,fsize=2048,density=8192 boot.fs work<br><br><br>
+　あとはプライマリブートストラップの設定やマスタブートレコードの書き込みなどが続きます。fdgw2イメージの作成過程については以上となります。
