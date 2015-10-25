@@ -48,7 +48,7 @@ ln ../conf/mtree.conf  .<br>
 ln -s ../conf/ conf<br>
 ln -s ../model/ model<br>
 rm -f ramdiskbin.conf<br>
-sed "s/__ARCH__/i386/g" model/standard/ramdiskbin.conf | sh utils/fix_ramdiskbin.conf.sh > ramdiskbin.conf.new<br>
+sed "s/\_\_ARCH\_\_/i386/g" model/standard/ramdiskbin.conf | sh utils/fix_ramdiskbin.conf.sh > ramdiskbin.conf.new<br>
 mv ramdiskbin.conf.new ramdiskbin.conf<br>
 rm -f list<br>
 ln -s model/standard/list list<br>
@@ -83,7 +83,7 @@ gcc -static  -o ramdiskbin  ramdiskbin.o cat.cro chmod.cro ...(略)... pfctl.cro
 ・make buildの出力より<br>
 build stage 2. make netbsd kernel for standard model<br>
 <br>
-/vol/usr/tools/bin/nbmake -f Makefile.kernel MOUNT_POINT=/vol/fdgw/obj.i386.standard/mnt  TOP=`pwd`/NetBSD/distrib/i386/liveimage  _SYS_DIR=/vol/usr/src/sys  _CONF_DIR=conf/  BSDSRCDIR=`pwd`/NetBSD  CURDIR=/vol/fdgw/obj.i386.standard _ETC_DIR=conf/etc  MODEL=standard ARCH=i386  INO_BYTES=40960  RAMDISK_S=ramdisk-small.fs  BIOSBOOT=bootxx_ffsv1  TOOL_DIR=/vol/usr/tools  OBJ_DIR=/vol/usr/obj build<br>
+/vol/usr/tools/bin/nbmake -f Makefile.kernel MOUNT_POINT=/vol/fdgw/obj.i386.standard/mnt  TOP=\`pwd\`/NetBSD/distrib/i386/liveimage  _SYS_DIR=/vol/usr/src/sys  _CONF_DIR=conf/  BSDSRCDIR=\`pwd\`/NetBSD  CURDIR=/vol/fdgw/obj.i386.standard _ETC_DIR=conf/etc  MODEL=standard ARCH=i386  INO_BYTES=40960  RAMDISK_S=ramdisk-small.fs  BIOSBOOT=bootxx_ffsv1  TOOL_DIR=/vol/usr/tools  OBJ_DIR=/vol/usr/obj build<br>
 cp -p conf/kernel.i386/FDGW /vol/fdgw/obj.i386.standard/compile/FDGW/CONFIG<br>
 (cd /vol/fdgw/obj.i386.standard/compile/FDGW;  /vol/usr/tools/bin/nbconfig -s /vol/usr/src/sys ; make clean; make depend; make  )<br>
 ...(カーネルのコンパイル)...<br>
