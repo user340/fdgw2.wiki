@@ -13,3 +13,8 @@ NetBSD-7.0のソースセットをダウンロードし、/usr/srcへ展開す�
 `# mkdir /usr/tools /usr/obj`  
 `# cd /usr/src`  
 `# sh build.sh -U -u -O ../obj -T ../tools -m i386 -a i386 tools`  
+###fdgw2ソースコードの入手
+`$ git clone https://github.com/user340/fdgw2`
+###ビルド
+`$ make build`  
+`$ sudo make image`
